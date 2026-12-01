@@ -17,7 +17,8 @@ MP_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_l
 THRESHOLD = 0.5
 FACE_PAD = 0.30     # 30% padding around face box for MediaPipe
 BLINK_THRESH = 0.5  # eyes closed threshold
-TILT_DEG = 20.0     # head droop/tilt threshold (deg)
+PITCH_MIN, PITCH_MAX = -20.0, 20.0  # allowed pitch range (deg)
+ROLL_MIN, ROLL_MAX = -20.0, 20.0    # allowed roll range (deg)
 
 last_detections = []
 status = {"eyes_closed": False, "head_droop": False, "pitch": 0.0, "roll": 0.0}
@@ -125,7 +126,7 @@ try:
         pitch, _, roll = matrix_to_euler_deg(np.array(res.facial_transformation_matrixes[0]))
 
         status["eyes_closed"] = bs["eyeBlinkLeft"] > BLINK_THRESH and bs["eyeBlinkRight"] > BLINK_THRESH
-        status["head_droop"] = abs(roll) > TILT_DEG or abs(pitch) > TILT_DEG
+        status["head_droop"] = not (PITCH_MIN <= pitch <= PITCH_MAX and ROLL_MIN <= roll <= ROLL_MAX)
         status["pitch"] = pitch
         status["roll"] = roll
 except KeyboardInterrupt:
