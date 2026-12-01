@@ -74,7 +74,7 @@ landmarker = vision.FaceLandmarker.create_from_options(
 
 imx500 = IMX500(str(MODEL))
 picam2 = Picamera2(imx500.camera_num)
-config = picam2.create_preview_configuration(main={"format": "RGB888"}, controls={"FrameRate": 30}, buffer_count=12)
+config = picam2.create_preview_configuration(controls={"FrameRate": 30}, buffer_count=12)
 picam2.pre_callback = draw
 imx500.show_network_fw_progress_bar()
 picam2.start(config, show_preview=True)
@@ -117,7 +117,7 @@ try:
         if crop.size == 0:
             continue
 
-        res = landmarker.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)))
+        res = landmarker.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(crop, cv2.COLOR_RGBA2RGB)))
         if not res.face_landmarks:
             continue
 
