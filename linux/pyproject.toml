@@ -6,7 +6,7 @@ dependencies = [
     "edge-mdt-cl>=1.1.0",
     "edge-mdt-tpc>=1.2.0",
     "imx500-converter[pt]>=3.18.2",
-    "mediapipe",
+    "mediapipe==0.10.35",
     "model-compression-toolkit>=2.4.1",
     "pydantic<2.12",
     "tensorboard<2.17",
