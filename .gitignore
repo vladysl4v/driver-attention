@@ -5,3 +5,8 @@ __pycache__/
 runs/
 datasets/
 *.rpk
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
