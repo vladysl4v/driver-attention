@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pt
+*_imx_model/
+runs/
+datasets/
+*.rpk
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
