@@ -4,7 +4,7 @@ from ultralytics import YOLO
 
 parser = argparse.ArgumentParser(description="Train a YOLO model locally.")
 parser.add_argument("--model", default="yolov8n.pt", help="Base .pt model (default: yolov8n.pt)")
-parser.add_argument("--data", default="../datasets/oi_yolo/dataset.yaml", help="Path to dataset YAML")
+parser.add_argument("--data", default="../data/dataset.yaml", help="Path to dataset YAML")
 parser.add_argument("--epochs", type=int, default=50, help="Number of training epochs (default: 50)")
 parser.add_argument("--batch", type=int, default=32, help="Batch size (default: 32)")
 parser.add_argument("--imgsz", type=int, default=640, help="Image size (default: 640)")
