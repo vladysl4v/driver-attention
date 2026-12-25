@@ -7,12 +7,16 @@ End-to-end workflow for labeling a custom dataset, training a YOLO model, export
 ```text
 driver-attention/
 ├── data/
+│   ├── train/            # Training images & labels (not tracked in git)
+│   ├── val/              # Validation images & labels (not tracked in git)
+│   └── dataset.yaml      # YOLO dataset config
+├── model/
 │   ├── packerOut.zip     # Exported IMX500 model (tracked in git)
 │   ├── labels.txt        # Class labels (tracked in git)
 │   └── network.rpk       # Packaged locally on the Raspberry Pi (not tracked)
 ├── linux/
 │   ├── train.py          # Train a YOLOv8n / YOLO11n model
-│   ├── export.py         # Quantize & export .pt -> data/packerOut.zip & data/labels.txt
+│   ├── export.py         # Quantize & export .pt -> model/packerOut.zip & model/labels.txt
 │   └── pyproject.toml    # uv Python environment
 └── pi/
     ├── record_dataset.py # Capture training images on the Pi
@@ -79,7 +83,7 @@ cd linux
 uv sync
 uv run train.py \
   --model yolov8n.pt \
-  --data /path/to/my_dataset/dataset.yaml \
+  --data ../data/dataset.yaml \
   --epochs 50 \
   --batch 32 \
   --name v8n_driver_phone
@@ -103,12 +107,12 @@ cd linux
 uv sync
 uv run export.py \
   --model runs/detect/v8n_driver_phone/weights/best.pt \
-  --data /path/to/my_dataset/dataset.yaml
+  --data ../data/dataset.yaml
 ```
 
 This runs INT8 post-training quantization (using the validation images in `dataset.yaml` as calibration data) and automatically copies:
-- `data/packerOut.zip`
-- `data/labels.txt`
+- `model/packerOut.zip`
+- `model/labels.txt`
 
 ---
 
@@ -122,12 +126,12 @@ cd linux
 # Float model
 uv run yolo val \
   model=runs/detect/v8n_driver_phone/weights/best.pt \
-  data=/path/to/my_dataset/dataset.yaml
+  data=../data/dataset.yaml
 
 # Quantized INT8 model (simulated on CPU, ~2s per image)
 uv run yolo val \
   model=runs/detect/v8n_driver_phone/weights/best_imx_model \
-  data=/path/to/my_dataset/dataset.yaml
+  data=../data/dataset.yaml
 ```
 
 ---
@@ -136,12 +140,12 @@ uv run yolo val \
 
 From the repository root:
 ```bash
-git add data/packerOut.zip data/labels.txt
+git add model/packerOut.zip model/labels.txt
 git commit -m "Update IMX500 model export"
 git push
 ```
 
-*(Alternatively, copy `data/packerOut.zip` and `data/labels.txt` to the Pi via `scp` or a USB stick.)*
+*(Alternatively, copy `model/packerOut.zip` and `model/labels.txt` to the Pi via `scp` or a USB stick.)*
 
 ---
 
@@ -156,6 +160,6 @@ sudo apt install -y imx500-all imx500-tools python3-picamera2
 Pull the latest export, package `network.rpk` locally, and run inference:
 ```bash
 git pull
-imx500-package -i data/packerOut.zip -o data/
+imx500-package -i model/packerOut.zip -o model/
 python3 pi/main.py
 ```

@@ -17,9 +17,9 @@ from mediapipe.tasks.python import BaseOptions, vision
 from picamera2 import MappedArray, Picamera2
 from picamera2.devices import IMX500
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-MODEL = DATA / "network.rpk"
-LABELS = (DATA / "labels.txt").read_text().splitlines()
+MODEL_DIR = Path(__file__).resolve().parent.parent / "model"
+MODEL = MODEL_DIR / "network.rpk"
+LABELS = (MODEL_DIR / "labels.txt").read_text().splitlines()
 MP_MODEL = Path.home() / ".cache" / "mediapipe" / "face_landmarker.task"
 MP_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
 
