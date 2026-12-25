@@ -1,0 +1,8 @@
+path: .
+train: train/images
+val: val/images
+nc: 3
+names:
+  0: driver_face
+  1: food_drink
+  2: phone

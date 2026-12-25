@@ -34,7 +34,7 @@ ROLL_MIN, ROLL_MAX = -20.0, 20.0    # allowed roll range (deg)
 # Label groups (supports both custom labels and COCO defaults)
 FACE_LABELS = {"driver_face"}
 PHONE_LABELS = {"phone", "cell phone"}
-FOOD_LABELS = {"food", "drink", "bottle", "cup"}
+FOOD_LABELS = {"food_drink", "food", "drink", "bottle", "cup"}
 
 FPS = 30
 

@@ -7,8 +7,6 @@ End-to-end workflow for labeling a custom dataset, training a YOLO model, export
 ```text
 driver-attention/
 ├── data/
-│   ├── images/calib/     # Calibration images
-│   ├── calib.yaml        # Calibration dataset config
 │   ├── packerOut.zip     # Exported IMX500 model (tracked in git)
 │   ├── labels.txt        # Class labels (tracked in git)
 │   └── network.rpk       # Packaged locally on the Raspberry Pi (not tracked)
