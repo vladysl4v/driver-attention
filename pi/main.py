@@ -229,17 +229,34 @@ def draw(request):
             cv2.rectangle(img, (0, 0), (w_img - 1, h_img - 1), (0, 0, 255), 8)
 
         # Top-right live metrics
-        lines = [
-            (f"Eyes closed: {status['eyes_closed']}", status["eyes_closed"]),
-            (f"Head pose: p:{status['pitch']:+.0f} y:{status['yaw']:+.0f} r:{status['roll']:+.0f}", status["head_droop"]),
-            (f"Phone: {status['phone']}", status["phone"]),
-            (f"Food/Drink: {status['food']}", status["food"]),
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        scale = 0.55
+        green, red = (0, 255, 0), (0, 0, 255)
+
+        def draw_right_segments(y_pos: int, segments: list[tuple[str, tuple[int, int, int]]]):
+            total_w = sum(cv2.getTextSize(t, font, scale, 2)[0][0] for t, _ in segments)
+            x_pos = w_img - total_w - 12
+            for text, col in segments:
+                cv2.putText(img, text, (x_pos, y_pos), font, scale, col, 2)
+                x_pos += cv2.getTextSize(text, font, scale, 2)[0][0]
+
+        p_bad = not (PITCH_MIN <= status["pitch"] <= PITCH_MAX)
+        y_bad = not (YAW_MIN <= status["yaw"] <= YAW_MAX)
+        r_bad = not (ROLL_MIN <= status["roll"] <= ROLL_MAX)
+
+        rows = [
+            [(f"Eyes closed: {status['eyes_closed']}", red if status["eyes_closed"] else green)],
+            [
+                ("Head pose: ", green),
+                (f"p:{status['pitch']:+.0f} ", red if p_bad else green),
+                (f"y:{status['yaw']:+.0f} ", red if y_bad else green),
+                (f"r:{status['roll']:+.0f}", red if r_bad else green),
+            ],
+            [(f"Phone: {status['phone']}", red if status["phone"] else green)],
+            [(f"Food/Drink: {status['food']}", red if status["food"] else green)],
         ]
-        for i, (text, alert) in enumerate(lines):
-            (tw, _), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 2)
-            color = (0, 0, 255) if alert else (0, 255, 0)
-            cv2.putText(img, text, (w_img - tw - 12, 28 + i * 24),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.55, color, 2)
+        for i, segs in enumerate(rows):
+            draw_right_segments(28 + i * 24, segs)
 
 
 if not MP_MODEL.exists():
