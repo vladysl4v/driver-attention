@@ -4,9 +4,13 @@ __pycache__/
 *_imx_model/
 runs/
 datasets/
+data/train/
+data/val/
 *.rpk
 *.jpg
 *.jpeg
 *.png
 *.bmp
 *.webp
+project_status.pdf
+project_status.tex

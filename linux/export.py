@@ -6,7 +6,7 @@ from ultralytics import YOLO
 MODEL_DIR = Path(__file__).resolve().parent.parent / "model"
 
 parser = argparse.ArgumentParser(description="Export a YOLO .pt model for Sony IMX500.")
-parser.add_argument("--model", default="yolov8n.pt", help="Path to .pt model (default: pretrained yolov8n.pt)")
+parser.add_argument("--model", default="../model/best.pt", help="Path to .pt model (default: ../model/best.pt)")
 parser.add_argument("--data", default="../data/dataset.yaml", help="Path to dataset YAML for calibration (default: ../data/dataset.yaml)")
 args = parser.parse_args()
 
